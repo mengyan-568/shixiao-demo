@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="顺丰杯赛题2.1网络时效优化交互Demo原型">
+  <title>时效网络优化决策台 · Demo原型</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <path d="M8 14h15a7 7 0 0 1 7 7v7a6 6 0 0 0 6 6h4" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M15 34h11a7 7 0 0 1 7 7" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="8" cy="14" r="4" fill="currentColor"/>
+            <circle cx="15" cy="41" r="4" fill="currentColor"/>
+            <circle cx="40" cy="34" r="4" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">SF · TIMELAB</div>
+          <div class="brand-sub">时效网络优化决策台</div>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="关闭导航">×</button>
+      </div>
+
+      <div class="sidebar-section-label">决策工作区</div>
+      <nav class="nav-list">
+        <button class="nav-item is-active" data-view="overview">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z"/></svg>
+          </span>
+          <span>
+            <strong>总览驾驶舱</strong>
+            <small>全局价值与四算例</small>
+          </span>
+        </button>
+        <button class="nav-item" data-view="workbench">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 4h14v3H5V4Zm0 6h14v10H5V10Zm3 3h3v4H8v-4Zm5 0h3v1h-3v-1Zm0 3h3v1h-3v-1Z"/></svg>
+          </span>
+          <span>
+            <strong>方案工作台</strong>
+            <small>求解流程与线路计划</small>
+          </span>
+        </button>
+        <button class="nav-item" data-view="network">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm12 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM8 11a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm-1.3-.7 3.1-1.1 4.4 2.4-3.1 1.1-4.4-2.4Zm4.3 2.9 5.3-.8-5.3-.5v1.3Z"/></svg>
+          </span>
+          <span>
+            <strong>网络与路径</strong>
+            <small>流向恢复与逐边压缩</small>
+          </span>
+        </button>
+        <button class="nav-item" data-view="plan">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16v2H4V4Zm0 5h9v2H4V9Zm0 5h13v2H4v-2Zm0 5h7v2H4v-2Z"/></svg>
+          </span>
+          <strong>压缩执行计划</strong>
+          <small>枢纽工单与生效窗口</small>
+        </button>
+        <button class="nav-item" data-view="stress">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1 7h2v6h-2V9Zm0-4h2v2h-2V5Z"/></svg>
+          </span>
+          <strong>稳健性压力测试</strong>
+          <small>延误与压缩折扣压力</small>
+        </button>
+        <button class="nav-item" data-view="lab">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 3h6v2h-1v4.2l4.5 7.8A2.5 2.5 0 0 1 16.3 21H7.7a2.5 2.5 0 0 1-2.2-4l4.5-7.8V5H9V3Zm1 7-2.8 4.8h9.6L14 10h-4Z"/></svg>
+          </span>
+          <span>
+            <strong>参数实验室</strong>
+            <small>容量与惩罚敏感性</small>
+          </span>
+        </button>
+        <button class="nav-item" data-view="compare">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 19V9h3v10H5Zm5.5 0V4h3v15h-3ZM16 19v-7h3v7h-3Z"/></svg>
+          </span>
+          <span>
+            <strong>方案对照</strong>
+            <small>消融、覆盖与时效</small>
+          </span>
+        </button>
+        <button class="nav-item" data-view="model">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5V4Zm3 4h8v2H8V8Zm0 4h8v2H8v-2Zm0 4h5v2H8v-2Z"/></svg>
+          </span>
+          <span>
+            <strong>模型与验收</strong>
+            <small>方法、边界与复核证据</small>
+          </span>
+        </button>
+      </nav>
+
+      <button class="faq-launch" id="faqSideBtn" aria-haspopup="dialog" aria-controls="faqDrawer">
+        <span class="faq-launch-icon" aria-hidden="true">?</span>
+        <span>
+          <strong>评委问答速查</strong>
+          <small>12 条追问 · 直达证据</small>
+        </span>
+      </button>
+
+      <div class="sidebar-spacer"></div>
+      <div class="team-card">
+        <div class="team-card-top"><span class="live-dot"></span>离线演示已就绪</div>
+        <div class="team-name">郑州西亚斯学院 · 专业团队</div>
+        <div class="team-meta">报名序号 1125 · 赛题 2.1 · RC1.8</div>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu" id="mobileMenu" aria-label="打开导航">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4V6Zm0 5h16v2H4v-2Zm0 5h16v2H4v-2Z"/></svg>
+          </button>
+          <div>
+            <div class="eyebrow" id="pageEyebrow">DECISION COCKPIT</div>
+            <h1 id="pageTitle">总览驾驶舱</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="instance-switch" aria-label="正式算例切换" id="instanceSwitch"></div>
+          <button class="icon-btn faq-mobile-btn" id="faqMobileBtn" aria-label="打开评委问答速查" aria-haspopup="dialog" aria-controls="faqDrawer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18h2v2h-2v-2Zm1-14a7 7 0 0 0-4.2 12.6L9.4 18h5.2l1.6-1.4A7 7 0 0 0 12 4Zm-2.3 9.8L8 15.1V6.8A5 5 0 1 1 16 10a5 5 0 0 1-1.9 3.9l-1 1H9.4l.1-.1Z"/></svg>
+          </button>
+          <div class="status-pill" title="浏览器只重放已归档结果，不执行 SciPy/HiGHS 求解">
+            <span class="status-check">✓</span>
+            <span>官方复算通过 · 归档复播</span>
+          </div>
+          <button class="btn btn-defense btn-compact" id="defenseStartBtn" aria-pressed="false">
+            <span class="defense-play" aria-hidden="true">▶</span>
+            <span class="defense-btn-label">5分钟导览</span>
+          </button>
+          <button class="btn btn-primary btn-compact" id="quickRunBtn">
+            <span class="btn-spark">✦</span>
+            重放求解流程
+          </button>
+        </div>
+      </header>
+
+      <div id="viewRoot" class="view-root" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <div class="sr-only" id="liveStatus" role="status" aria-live="polite" aria-atomic="true"></div>
+  <section
+    class="defense-dock"
+    id="defenseDock"
+    hidden
+    tabindex="-1"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="guideTalkTitle"
+    aria-describedby="guideTalkText"
+  ></section>
+
+  <div class="faq-backdrop" id="faqBackdrop" hidden></div>
+  <aside class="faq-drawer" id="faqDrawer" hidden tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="faqTitle" aria-describedby="faqDescription">
+    <div class="faq-drawer-head">
+      <div>
+        <div class="modal-kicker">DEFENSE Q&A</div>
+        <h2 id="faqTitle">评委问答速查</h2>
+        <p id="faqDescription">点击“查看证据”将跳到对应视图并定位证据区；按 Esc 可关闭并恢复原状态。</p>
+      </div>
+      <button class="faq-close" id="faqClose" aria-label="关闭评委问答速查">关闭 <kbd>Esc</kbd></button>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </aside>
+
+  <div class="modal-backdrop" id="reportModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+      <button class="modal-close" id="reportModalClose" aria-label="关闭">×</button>
+      <div class="modal-kicker">DEMO DELIVERABLE</div>
+      <h2 id="reportModalTitle">导出当前算例交付包</h2>
+      <p class="modal-lead" id="reportModalLead"></p>
+      <pre id="reportPreview" class="report-preview"></pre>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="reportCancel">取消</button>
+        <button class="btn btn-secondary" id="reportSolutionDownload">下载 solution CSV</button>
+        <button class="btn btn-secondary" id="reportImprovedDownload">下载 improved CSV</button>
+        <button class="btn btn-secondary" id="reportEvidenceDownload">下载证据 JSON</button>
+        <button class="btn btn-primary" id="reportDownload">下载 Markdown 摘要</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js" defer></script>
+  <script src="network-explorer.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
